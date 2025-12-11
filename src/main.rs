@@ -1,13 +1,16 @@
+use crate::lang::lang_list::Lang;
+
 mod file_operation;
+mod lang;
+
 fn main() {
-  let current_dir = std::env::current_dir().unwrap();
-  let searched_filename = "Cargo.toml";
-  let current_path_to_search = current_dir.join(searched_filename);
-
-  println!("current_path_to_search: {:?}", current_path_to_search);
-  if current_path_to_search.exists() {
-    println!("The file exists");
+  let filename = "Cargo.toml";
+  if let Ok(value) = file_operation::search_file(filename) {
+    if value {
+      println!("File found");
+    } else {
+      println!("File not found");
+    }
   }
-
 
 }
