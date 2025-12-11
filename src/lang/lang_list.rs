@@ -1,3 +1,6 @@
+use strum_macros::EnumIter;
+
+#[derive(Clone, Debug, EnumIter)]
 pub enum Lang {
     Rust,
     Python,
@@ -7,6 +10,7 @@ pub enum Lang {
     Go,
     Javascript,
     Typescript,
+    None
 }
 
 impl Lang {
@@ -20,6 +24,7 @@ impl Lang {
             Lang::Go => "Go",
             Lang::Javascript => "Javascript",
             Lang::Typescript => "Typescript",
+            Lang::None => "None"
         }
     }
 
@@ -33,6 +38,7 @@ impl Lang {
             Lang::Go => vec!["go.mod", "go.sum"],
             Lang::Javascript => vec!["package.json", "package-lock.json"],
             Lang::Typescript => vec!["package.json", "package-lock.json"],
+            Lang::None => vec![]
         }
     }
 }
